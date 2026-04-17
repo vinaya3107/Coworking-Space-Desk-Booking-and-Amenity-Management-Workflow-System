@@ -35,13 +35,13 @@ public class DataSeeder implements CommandLineRunner {
 
         // ---- USERS ----
         userRepository.save(User.builder().name("Alice Admin").email("alice@cowork.com")
-                .role(UserRole.ADMIN).phoneNumber("9000000001").build());
+                .role(UserRole.ADMIN).phoneNumber("9000000001").password("1234").build());
         userRepository.save(User.builder().name("Bob Manager").email("bob@cowork.com")
-                .role(UserRole.SPACE_MANAGER).phoneNumber("9000000002").build());
+                .role(UserRole.SPACE_MANAGER).phoneNumber("9000000002").password("1234").build());
         userRepository.save(User.builder().name("Charlie Member").email("charlie@cowork.com")
-                .role(UserRole.MEMBER).phoneNumber("9000000003").build());
+                .role(UserRole.MEMBER).phoneNumber("9000000003").password("1234").build());
         userRepository.save(User.builder().name("Diana Member").email("diana@cowork.com")
-                .role(UserRole.MEMBER).phoneNumber("9000000004").build());
+                .role(UserRole.MEMBER).phoneNumber("9000000004").password("1234").build());
 
         // ---- WORKSPACES (seed with correct counts directly) ----
         Workspace ws1 = workspaceRepository.save(Workspace.builder()

@@ -1,9 +1,11 @@
 D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\controller\UserController.java
 D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\dto\response\WorkspaceResponseDTO.java
+D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\config\WebConfig.java
 D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\enums\ReservationStatus.java
 D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\config\DataSeeder.java
 D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\repository\UserRepository.java
 D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\dto\response\UserResponseDTO.java
+D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\service\AuthService.java
 D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\service\WorkspaceService.java
 D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\dto\response\WorkspaceBookingStatsDTO.java
 D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\entity\Workspace.java
@@ -22,6 +24,7 @@ D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking
 D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\exception\BusinessException.java
 D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\exception\GlobalExceptionHandler.java
 D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\controller\DeskController.java
+D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\controller\AuthController.java
 D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\entity\Booking.java
 D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\enums\BookingStatus.java
 D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\dto\response\AmenityResponseDTO.java
@@ -44,6 +47,7 @@ D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking
 D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\dto\request\DeskRequestDTO.java
 D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\entity\AmenityReservation.java
 D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\service\DeskService.java
+D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\dto\request\LoginRequestDTO.java
 D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\exception\ResourceNotFoundException.java
 D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\entity\Desk.java
 D:\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\Coworking-Space-Desk-Booking-and-Amenity-Management-Workflow-System\src\main\java\com\coworking\dto\request\UserRequestDTO.java

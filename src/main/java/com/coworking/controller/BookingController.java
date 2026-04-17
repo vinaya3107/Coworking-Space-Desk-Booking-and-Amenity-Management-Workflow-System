@@ -27,8 +27,10 @@ public class BookingController {
      * Enforces: time validation, desk availability, double-booking prevention.
      */
     @PostMapping
-    public ResponseEntity<BookingResponseDTO> createBooking(@Valid @RequestBody BookingRequestDTO request) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(bookingService.createBooking(request));
+    public ResponseEntity<BookingResponseDTO> createBooking(
+            @RequestHeader(value = "X-User-Id", required = false) Long requesterId,
+            @Valid @RequestBody BookingRequestDTO request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(bookingService.createBooking(requesterId, request));
     }
 
     /**
@@ -36,8 +38,10 @@ public class BookingController {
      * Transitions REQUESTED → CONFIRMED, desk → OCCUPIED
      */
     @PutMapping("/{id}/confirm")
-    public ResponseEntity<BookingResponseDTO> confirmBooking(@PathVariable Long id) {
-        return ResponseEntity.ok(bookingService.confirmBooking(id));
+    public ResponseEntity<BookingResponseDTO> confirmBooking(
+            @RequestHeader(value = "X-User-Id", required = false) Long requesterId,
+            @PathVariable Long id) {
+        return ResponseEntity.ok(bookingService.confirmBooking(requesterId, id));
     }
 
     /**
@@ -45,8 +49,10 @@ public class BookingController {
      * Cancels booking, releases desk → AVAILABLE, increments workspace count
      */
     @PutMapping("/{id}/cancel")
-    public ResponseEntity<BookingResponseDTO> cancelBooking(@PathVariable Long id) {
-        return ResponseEntity.ok(bookingService.cancelBooking(id));
+    public ResponseEntity<BookingResponseDTO> cancelBooking(
+            @RequestHeader(value = "X-User-Id", required = false) Long requesterId,
+            @PathVariable Long id) {
+        return ResponseEntity.ok(bookingService.cancelBooking(requesterId, id));
     }
 
     /**

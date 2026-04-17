@@ -23,16 +23,38 @@ public class UserController {
 
     /** POST /api/users — Create a new user */
     @PostMapping
-    public ResponseEntity<UserResponseDTO> createUser(@Valid @RequestBody UserRequestDTO request) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(userService.createUser(request));
+    public ResponseEntity<UserResponseDTO> createUser(
+            @RequestHeader(value = "X-User-Id", required = false) Long requesterId,
+            @Valid @RequestBody UserRequestDTO request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(userService.createUser(requesterId, request));
     }
 
     /** GET /api/users?role=ADMIN — Get all users, optionally filtered by role */
     @GetMapping
-    public ResponseEntity<List<UserResponseDTO>> getUsers(@RequestParam(required = false) UserRole role) {
-        List<UserResponseDTO> users = (role != null)
-                ? userService.getUsersByRole(role)
-                : userService.getAllUsers();
-        return ResponseEntity.ok(users);
+    public ResponseEntity<List<UserResponseDTO>> getUsers(
+            @RequestHeader(value = "X-User-Id", required = false) Long requesterId,
+            @RequestParam(required = false) UserRole role) {
+        if (role != null) {
+            return ResponseEntity.ok(userService.getUsersByRole(requesterId, role));
+        }
+        return ResponseEntity.ok(userService.getAllUsers(requesterId));
+    }
+
+    /** PUT /api/users/{id} — Update a user */
+    @PutMapping("/{id}")
+    public ResponseEntity<UserResponseDTO> updateUser(
+            @RequestHeader(value = "X-User-Id", required = false) Long requesterId,
+            @PathVariable Long id,
+            @Valid @RequestBody UserRequestDTO request) {
+        return ResponseEntity.ok(userService.updateUser(requesterId, id, request));
+    }
+
+    /** DELETE /api/users/{id} — Delete a user */
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteUser(
+            @RequestHeader(value = "X-User-Id", required = false) Long requesterId,
+            @PathVariable Long id) {
+        userService.deleteUser(requesterId, id);
+        return ResponseEntity.noContent().build();
     }
 }

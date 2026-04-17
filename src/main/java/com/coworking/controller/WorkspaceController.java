@@ -22,8 +22,10 @@ public class WorkspaceController {
 
     /** POST /api/workspaces — Create workspace */
     @PostMapping
-    public ResponseEntity<WorkspaceResponseDTO> createWorkspace(@Valid @RequestBody WorkspaceRequestDTO request) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(workspaceService.createWorkspace(request));
+    public ResponseEntity<WorkspaceResponseDTO> createWorkspace(
+            @RequestHeader(value = "X-User-Id", required = false) Long requesterId,
+            @Valid @RequestBody WorkspaceRequestDTO request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(workspaceService.createWorkspace(requesterId, request));
     }
 
     /** GET /api/workspaces — Get all workspaces */

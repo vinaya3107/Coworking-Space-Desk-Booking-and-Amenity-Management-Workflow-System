@@ -21,14 +21,18 @@ public class WorkspaceService {
     private static final Logger log = LoggerFactory.getLogger(WorkspaceService.class);
 
     private final WorkspaceRepository workspaceRepository;
+    private final UserService userService;
 
-    public WorkspaceService(WorkspaceRepository workspaceRepository) {
+    public WorkspaceService(WorkspaceRepository workspaceRepository, UserService userService) {
         this.workspaceRepository = workspaceRepository;
+        this.userService = userService;
     }
 
     @Transactional
-    public WorkspaceResponseDTO createWorkspace(WorkspaceRequestDTO request) {
+    public WorkspaceResponseDTO createWorkspace(Long requesterId, WorkspaceRequestDTO request) {
         log.info("Creating workspace: {}", request.getWorkspaceName());
+
+        userService.verifyRole(requesterId, com.coworking.enums.UserRole.SPACE_MANAGER, "Only SPACE_MANAGER can create workspace.");
 
         if (workspaceRepository.existsByWorkspaceName(request.getWorkspaceName())) {
             throw new BusinessException("Workspace with name '" + request.getWorkspaceName() + "' already exists.");

@@ -13,6 +13,7 @@ com\coworking\entity\AmenityReservation$Builder.class
 com\coworking\dto\response\UserResponseDTO$Builder.class
 com\coworking\repository\BookingRepository.class
 com\coworking\exception\BookingConflictException.class
+com\coworking\controller\AuthController.class
 com\coworking\entity\Amenity$Builder.class
 com\coworking\entity\User$Builder.class
 com\coworking\entity\Workspace$Builder.class
@@ -37,6 +38,7 @@ com\coworking\enums\ReservationStatus.class
 com\coworking\dto\response\BookingResponseDTO.class
 com\coworking\entity\Workspace.class
 com\coworking\repository\WorkspaceRepository.class
+com\coworking\config\WebConfig.class
 com\coworking\dto\response\WorkspaceBookingStatsDTO.class
 com\coworking\exception\ResourceNotFoundException.class
 com\coworking\repository\AmenityRepository.class
@@ -52,6 +54,7 @@ com\coworking\service\BookingService.class
 com\coworking\entity\AmenityReservation.class
 com\coworking\service\WorkspaceService.class
 com\coworking\dto\response\AmenityResponseDTO$Builder.class
+com\coworking\dto\request\LoginRequestDTO.class
 com\coworking\dto\response\BookingResponseDTO$Builder.class
 com\coworking\repository\UserRepository.class
 com\coworking\config\DataSeeder.class
@@ -59,5 +62,6 @@ com\coworking\dto\response\UserResponseDTO.class
 com\coworking\entity\Booking$Builder.class
 com\coworking\entity\Desk.class
 com\coworking\exception\GlobalExceptionHandler.class
+com\coworking\service\AuthService.class
 com\coworking\controller\AmenityController.class
 com\coworking\controller\WorkspaceController.class

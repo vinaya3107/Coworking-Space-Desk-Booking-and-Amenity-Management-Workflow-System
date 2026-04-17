@@ -49,9 +49,11 @@ public class BookingService {
     // CREATE BOOKING
     // ==============================================================
     @Transactional
-    public BookingResponseDTO createBooking(BookingRequestDTO request) {
+    public BookingResponseDTO createBooking(Long requesterId, BookingRequestDTO request) {
         log.info("Creating booking for userId={} deskId={} date={}",
                 request.getUserId(), request.getDeskId(), request.getBookingDate());
+
+        userService.verifyRole(requesterId, com.coworking.enums.UserRole.MEMBER, "Only MEMBER can create bookings.");
 
         // 1. Validate time range (startTime < endTime, duration 1-12 hrs)
         validateTimeRange(request.getStartTime(), request.getEndTime());
@@ -107,8 +109,9 @@ public class BookingService {
     // CONFIRM BOOKING  (REQUESTED → CONFIRMED)
     // ==============================================================
     @Transactional
-    public BookingResponseDTO confirmBooking(Long bookingId) {
+    public BookingResponseDTO confirmBooking(Long requesterId, Long bookingId) {
         log.info("Confirming booking id={}", bookingId);
+        userService.verifyRole(requesterId, com.coworking.enums.UserRole.SPACE_MANAGER, "Only SPACE_MANAGER can confirm bookings.");
 
         Booking booking = getBookingEntityById(bookingId);
 
@@ -129,10 +132,15 @@ public class BookingService {
     // CANCEL BOOKING — releases desk back to AVAILABLE
     // ==============================================================
     @Transactional
-    public BookingResponseDTO cancelBooking(Long bookingId) {
+    public BookingResponseDTO cancelBooking(Long requesterId, Long bookingId) {
         log.info("Cancelling booking id={}", bookingId);
 
         Booking booking = getBookingEntityById(bookingId);
+
+        if (requesterId != null && !booking.getUser().getId().equals(requesterId)) {
+            // Check if requester is at least a Space Manager. If not, they can't cancel another user's booking.
+            userService.verifyRole(requesterId, com.coworking.enums.UserRole.SPACE_MANAGER, "You can only cancel your own bookings unless you are a Space Manager.");
+        }
 
         if (booking.getBookingStatus() == BookingStatus.COMPLETED
                 || booking.getBookingStatus() == BookingStatus.CANCELLED) {

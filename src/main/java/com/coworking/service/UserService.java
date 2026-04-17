@@ -27,8 +27,10 @@ public class UserService {
     }
 
     @Transactional
-    public UserResponseDTO createUser(UserRequestDTO request) {
+    public UserResponseDTO createUser(Long requesterId, UserRequestDTO request) {
         log.info("Creating user with email: {}", request.getEmail());
+
+        verifyRole(requesterId, UserRole.ADMIN, "Only ADMIN can create users.");
 
         if (userRepository.existsByEmail(request.getEmail())) {
             throw new BusinessException("A user with email '" + request.getEmail() + "' already exists.");
@@ -37,6 +39,7 @@ public class UserService {
         User user = User.builder()
                 .name(request.getName())
                 .email(request.getEmail())
+                .password(request.getPassword())
                 .role(request.getRole())
                 .phoneNumber(request.getPhoneNumber())
                 .build();
@@ -47,7 +50,8 @@ public class UserService {
     }
 
     @Transactional(readOnly = true)
-    public List<UserResponseDTO> getAllUsers() {
+    public List<UserResponseDTO> getAllUsers(Long requesterId) {
+        verifyRole(requesterId, UserRole.ADMIN, "Only ADMIN can view all users.");
         return userRepository.findAll()
                 .stream()
                 .map(this::toResponseDTO)
@@ -55,7 +59,8 @@ public class UserService {
     }
 
     @Transactional(readOnly = true)
-    public List<UserResponseDTO> getUsersByRole(UserRole role) {
+    public List<UserResponseDTO> getUsersByRole(Long requesterId, UserRole role) {
+        verifyRole(requesterId, UserRole.ADMIN, "Only ADMIN can filter users by role.");
         return userRepository.findByRole(role)
                 .stream()
                 .map(this::toResponseDTO)
@@ -66,6 +71,50 @@ public class UserService {
     public User getUserEntityById(Long id) {
         return userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("User", id));
+    }
+
+    @Transactional(readOnly = true)
+    public void verifyRole(Long requesterId, UserRole requiredRole, String errorMessage) {
+        if (requesterId == null) {
+            throw new BusinessException("Unauthorized: Missing requester ID.");
+        }
+        User requester = getUserEntityById(requesterId);
+        if (requester.getRole() != requiredRole) {
+            throw new BusinessException("Forbidden: " + errorMessage);
+        }
+    }
+
+    @Transactional
+    public UserResponseDTO updateUser(Long requesterId, Long userId, UserRequestDTO request) {
+        log.info("Updating user id: {}", userId);
+        verifyRole(requesterId, UserRole.ADMIN, "Only ADMIN can update users.");
+
+        User user = getUserEntityById(userId);
+        
+        // Prevent changing to an existing email belonging to another user
+        if (!user.getEmail().equals(request.getEmail()) && userRepository.existsByEmail(request.getEmail())) {
+            throw new BusinessException("A user with email '" + request.getEmail() + "' already exists.");
+        }
+
+        user.setName(request.getName());
+        user.setEmail(request.getEmail());
+        if (request.getPassword() != null && !request.getPassword().isEmpty()) {
+            user.setPassword(request.getPassword());
+        }
+        user.setRole(request.getRole());
+        user.setPhoneNumber(request.getPhoneNumber());
+
+        User saved = userRepository.save(user);
+        return toResponseDTO(saved);
+    }
+
+    @Transactional
+    public void deleteUser(Long requesterId, Long userId) {
+        log.info("Deleting user id: {}", userId);
+        verifyRole(requesterId, UserRole.ADMIN, "Only ADMIN can delete users.");
+        
+        User user = getUserEntityById(userId);
+        userRepository.delete(user);
     }
 
     private UserResponseDTO toResponseDTO(User user) {

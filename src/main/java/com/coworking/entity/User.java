@@ -33,17 +33,21 @@ public class User {
     @Column(name = "phone_number")
     private String phoneNumber;
 
+    @Column(nullable = false)
+    private String password;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
     public User() {}
 
-    public User(Long id, String name, String email, UserRole role, String phoneNumber, LocalDateTime createdAt) {
+    public User(Long id, String name, String email, UserRole role, String phoneNumber, String password, LocalDateTime createdAt) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.role = role;
         this.phoneNumber = phoneNumber;
+        this.password = password;
         this.createdAt = createdAt;
     }
 
@@ -58,6 +62,7 @@ public class User {
     public String getEmail() { return email; }
     public UserRole getRole() { return role; }
     public String getPhoneNumber() { return phoneNumber; }
+    public String getPassword() { return password; }
     public LocalDateTime getCreatedAt() { return createdAt; }
 
     // Setters
@@ -66,6 +71,7 @@ public class User {
     public void setEmail(String email) { this.email = email; }
     public void setRole(UserRole role) { this.role = role; }
     public void setPhoneNumber(String phoneNumber) { this.phoneNumber = phoneNumber; }
+    public void setPassword(String password) { this.password = password; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 
     // Builder
@@ -77,6 +83,7 @@ public class User {
         private String email;
         private UserRole role;
         private String phoneNumber;
+        private String password;
         private LocalDateTime createdAt;
 
         public Builder id(Long id) { this.id = id; return this; }
@@ -84,10 +91,11 @@ public class User {
         public Builder email(String email) { this.email = email; return this; }
         public Builder role(UserRole role) { this.role = role; return this; }
         public Builder phoneNumber(String phoneNumber) { this.phoneNumber = phoneNumber; return this; }
+        public Builder password(String password) { this.password = password; return this; }
         public Builder createdAt(LocalDateTime createdAt) { this.createdAt = createdAt; return this; }
 
         public User build() {
-            return new User(id, name, email, role, phoneNumber, createdAt);
+            return new User(id, name, email, role, phoneNumber, password, createdAt);
         }
     }
 }
